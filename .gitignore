@@ -1,0 +1,6 @@
+.idea/
+.DS_Store
+backend/target/
+backend/HELP.md
+frontend/node_modules/
+frontend/dist/
