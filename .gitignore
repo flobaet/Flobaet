@@ -1,0 +1,11 @@
+.idea/
+.DS_Store
+backend/target/
+backend/HELP.md
+frontend/node_modules/
+frontend/dist/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+/.claude/agents/.claude/agents/factory/jobs/
+/.worktrees/

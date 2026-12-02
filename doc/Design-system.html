@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system actuariel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE work: un outil de tarification montré à des actuaires et des chefs de produit
+   IDEA un instrument de précision : une note technique de produit qui calcule en direct
+   PICTURE le configurateur ouvert, la provision mathématique tracée en grand à côté des paramètres
+   COLOUR aluminium #e9eaec, noir, panneaux blancs, orange #ff4f00 pour l'aiguille et l'action ; nuit #141517
+   TYPE Geist 500/600 pour titres et chiffres, Geist pour le texte, Geist Mono pour les jetons
+   LAYOUT laptop : paramètres à gauche, résultat + courbe à droite, puis fondations, composants, tableaux ; mobile : titre, résultat collant, paramètres */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--sunk:light-dark(#f4f4f5,#17191b);
+--ink:light-dark(#111214,#f2f2f3);--mute:light-dark(#5d6168,#a3a7ae);--line:light-dark(#d3d5d9,#2f3237);--line2:light-dark(#b9bcc2,#454950);
+--acc:#ff4f00;--acc-ink:light-dark(#c73d00,#ff7a3d);--acc-soft:light-dark(#fff0e8,#3a1f12);
+--ok:light-dark(#1f7a4a,#5fd39a);--ok-soft:light-dark(#e6f4ec,#14301f);
+--warn:light-dark(#8a5a00,#f2c25b);--warn-soft:light-dark(#fdf3dc,#33290f);
+--err:light-dark(#b3261e,#ff8a80);--err-soft:light-dark(#fde8e6,#3a1614);
+--r1:4px;--r2:8px;--r3:14px;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"ss01"}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:var(--s3)}h3{font-size:19px;margin-bottom:var(--s2)}
+p{margin:0 0 var(--s3);max-width:68ch}.mute{color:var(--mute)}.small{font-size:14px}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13.5px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:var(--s5);align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-weight:600;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav b i{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--acc)}
+.head{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:end;justify-content:space-between;margin-bottom:var(--s5)}
+.head p{margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3)}
+/* configurateur */
+.cfg{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--s4);align-items:start}
+.form{padding:var(--s5);display:grid;gap:var(--s5)}
+.field{display:grid;gap:6px}
+.field>label,.lab{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.lab output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{font-size:13px;color:var(--mute)}
+.inp{display:flex;align-items:center;border:1px solid var(--line2);border-radius:var(--r2);background:var(--panel);height:44px;overflow:hidden}
+.inp:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--acc-soft)}
+.inp input,.inp select{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 12px;height:100%;outline:0;font-variant-numeric:tabular-nums}
+.inp span{padding:0 12px;color:var(--mute);font-size:14px;white-space:nowrap;border-left:1px solid var(--line);height:100%;display:flex;align-items:center;background:var(--sunk)}
+.inp.bad{border-color:var(--err);box-shadow:0 0 0 3px var(--err-soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line2) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:5px solid var(--acc);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--panel);border:5px solid var(--acc)}
+input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-8px}
+.seg{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r2);padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;min-height:38px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;border-radius:6px;cursor:pointer;padding:0 10px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 2px #0002,0 0 0 1px var(--line2);font-weight:600}
+.seg button:focus-visible,.btn:focus-visible,.gar:focus-within,.prod:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gars{display:grid;gap:8px}
+.gar{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);cursor:pointer;min-height:44px}
+.gar:has(input:checked){border-color:var(--ink);background:var(--sunk)}
+.gar input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.gar small{display:block;color:var(--mute);font-size:13px}.gar em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.out{padding:var(--s5);display:grid;gap:var(--s4)}
+.read{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:end;justify-content:space-between}
+.big{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:.32em;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.kpi{background:var(--panel);padding:12px 14px}.kpi b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Geist,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.leg{display:flex;gap:var(--s4);flex-wrap:wrap;font-size:14px}.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.alerts{display:grid;gap:8px}
+.al{display:flex;gap:10px;padding:10px 14px;border-radius:var(--r2);font-size:14px;border:1px solid}
+.al b{white-space:nowrap}
+.al.ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.al.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.al.err{background:var(--err-soft);color:var(--err);border-color:color-mix(in srgb,var(--err) 30%,transparent)}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.prod{text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:14px 16px;cursor:pointer;display:grid;gap:4px;min-height:44px}
+.prod:hover{border-color:var(--line2)}.prod[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.prod b{font-weight:600}.prod span{font-size:14px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line2);color:var(--mute);width:max-content}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.pub{color:var(--ok);border-color:currentColor}.badge.val{color:var(--warn);border-color:currentColor}.badge.dr{color:var(--mute)}
+.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:var(--r2);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.sec{background:var(--panel);color:var(--ink);border-color:var(--line2)}.btn.ghost{background:transparent;color:var(--ink);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+/* fondations */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.card{padding:var(--s5)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:var(--s3)}
+.sw div{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--panel);font-size:13px}
+.sw i{display:block;height:56px;border-bottom:1px solid var(--line)}.sw p{margin:0;padding:8px 10px}.sw p b{display:block;font-size:14px}
+.ts>div{display:grid;grid-template-columns:7.5em 1fr;gap:var(--s4);align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.ts>div:last-child{border:0}.ts span{font-size:13px;color:var(--mute)}
+.sp>div{display:grid;grid-template-columns:3.5em 3em 1fr;gap:var(--s3);align-items:center;font-size:14px;padding:4px 0}
+.sp i{display:block;height:10px;background:var(--acc);border-radius:2px}
+pre{overflow-x:auto;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r2);padding:14px;margin:0;max-height:280px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+td{padding:9px 12px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover td{background:var(--sunk)}tr.hl td{background:var(--acc-soft)}
+.tbox{max-height:420px;overflow:auto}
+.note{font-size:13px;color:var(--mute);margin-top:var(--s3)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.out{order:-1}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}}
+@media(max-width:600px){.out{position:sticky;top:0;z-index:4}.fig{min-height:220px}table{font-size:13px}th,td{padding:6px 6px}.ts>div{grid-template-columns:1fr}nav .wrap{gap:12px}}
+@media(prefers-reduced-motion:no-preference){#pm{transition:d .35s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>Actuariat · design system</b><a href="#configurateur">Configurateur</a><a href="#fondations">Fondations</a><a href="#composants">Composants</a><a href="#tableaux">Tableaux</a></div></nav>
+
+<section class="band" id="configurateur"><div class="wrap">
+ <div class="head">
+  <div><h1>Configurer un produit d'assurance vie</h1></div>
+  <p class="mute small">Exemple vivant du design system : chaque paramètre recalcule la prime et la provision mathématique.</p>
+ </div>
+ <div class="prods" id="prods" role="group" aria-label="Gamme de produits"></div>
+ <div class="cfg">
+  <form class="panel form" id="f" novalidate>
+   <div class="field"><span class="lab">Table de mortalité</span>
+    <div class="seg" id="tab"><button type="button" data-v="TH" aria-pressed="true">TH 00-02 · hommes</button><button type="button" data-v="TF" aria-pressed="false">TF 00-02 · femmes</button></div></div>
+   <div class="field"><label for="age">Âge à la souscription <output id="ageO"></output></label>
+    <input type="range" id="age" min="18" max="75" value="40"><div class="ticks"><span>18 ans</span><span>75 ans</span></div></div>
+   <div class="field"><label for="dur">Durée du contrat <output id="durO"></output></label>
+    <input type="range" id="dur" min="5" max="40" value="20"><div class="ticks"><span>5 ans</span><span>40 ans</span></div></div>
+   <div class="field"><label for="cap">Capital garanti</label>
+    <div class="inp" id="capB"><input id="cap" inputmode="numeric" value="150 000"><span>€</span></div>
+    <span class="hint" id="capH">Entre 10 000 € et 2 000 000 €</span></div>
+   <div class="field"><label for="ti">Taux technique <output id="tiO"></output></label>
+    <input type="range" id="ti" min="0" max="3" step="0.05" value="1.25"><div class="ticks"><span>0 %</span><span>3 %</span></div></div>
+   <div class="grid2" style="gap:12px">
+    <div class="field"><label for="fp">Frais sur primes</label><div class="inp"><input id="fp" inputmode="decimal" value="4,5"><span>%</span></div></div>
+    <div class="field"><label for="fg">Frais de gestion</label><div class="inp"><input id="fg" inputmode="decimal" value="0,8"><span>‰ cap.</span></div></div>
+   </div>
+   <div class="field"><span class="lab">Périodicité des primes</span>
+    <div class="seg" id="freq"><button type="button" data-v="U" aria-pressed="false">Unique</button><button type="button" data-v="A" aria-pressed="true">Annuelle</button><button type="button" data-v="M" aria-pressed="false">Mensuelle</button></div></div>
+   <div class="field"><span class="lab">Garanties complémentaires</span>
+    <div class="gars">
+     <label class="gar"><input type="checkbox" id="g1" checked><span>Exonération en cas d'invalidité<small>Primes prises en charge en cas d'IPT</small></span><em>+3 %</em></label>
+     <label class="gar"><input type="checkbox" id="g2"><span>Double effet accident<small>Capital doublé si décès accidentel</small></span><em>+8 % décès</em></label>
+    </div></div>
+   <div class="row"><button type="button" class="btn sec" id="reset">Réinitialiser</button><button type="button" class="btn ghost" id="copy">Copier la fiche</button></div>
+  </form>
+  <div class="panel out" aria-live="polite">
+   <div class="read">
+    <div><div class="mute small" id="pl">Prime commerciale annuelle</div><div class="big" id="big"></div></div>
+    <span class="badge val" id="st">En validation</span>
+   </div>
+   <div class="kpis" id="kpis"></div>
+   <div>
+    <h3 id="ct">Provision mathématique</h3>
+    <div class="leg"><span><i style="background:var(--acc)"></i>Provision mathématique fin d'année</span><span><i style="background:var(--ink)"></i>Primes commerciales cumulées</span></div>
+   </div>
+   <div class="fig"><svg id="ch" role="img" aria-label="Courbe de provision mathématique par année"></svg></div>
+   <div class="alerts" id="al"></div>
+  </div>
+ </div>
+ <p class="note">Mortalité approchée par une loi de Gompertz-Makeham calée sur les tables TH/TF 00-02 ; surprimes des garanties complémentaires données à titre d'exemple. Ne pas utiliser pour une tarification réelle.</p>
+</div></section>
+
+<section class="band" id="fondations" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="head"><h2>Fondations</h2><p class="mute">Un sol aluminium, de l'encre noire et une seule aiguille orange pour ce qui demande l'attention : le résultat, l'action principale, la courbe de provision.</p></div>
+ <h3>Couleurs</h3>
+ <div class="sw" id="sw" style="margin-bottom:var(--s6)"></div>
+ <div class="grid2">
+  <div><h3>Typographie</h3><div class="ts">
+   <div><span>Résultat · 68/600</span><b style="font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1">1 284 €</b></div>
+   <div><span>Titre · 48/600</span><b style="font-size:30px;letter-spacing:-.02em">Temporaire décès</b></div>
+   <div><span>Section · 19/600</span><b style="font-size:19px">Hypothèses techniques</b></div>
+   <div><span>Texte · 16/400</span><span style="font-size:16px;color:var(--ink)">La provision mathématique est calculée de façon prospective.</span></div>
+   <div><span>Libellé · 13–14/500</span><span style="font-size:14px;font-weight:500;color:var(--ink)">Taux technique</span></div>
+  </div><p class="note">Geist pour tout ; chiffres tabulaires dans les colonnes, Geist Mono réservé au code et aux jetons.</p></div>
+  <div><h3>Espacements et rayons</h3><div class="sp" id="sp"></div>
+   <div class="row" style="margin-top:var(--s4)"><span class="badge">rayon 4 · badges internes</span><span class="badge">rayon 8 · champs, boutons</span><span class="badge">rayon 14 · panneaux</span></div>
+  </div>
+ </div>
+ <div style="margin-top:var(--s6)"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Jetons CSS</h3><button class="btn sec" id="cpT" type="button">Copier les jetons</button></div><pre><code id="tok"></code></pre></div>
+</div></section>
+
+<section class="band" id="composants"><div class="wrap">
+ <div class="head"><h2>Composants</h2><p class="mute">Tous ceux du configurateur, avec leurs états. Cibles de 44 px, champs en 16 px, focus orange visible.</p></div>
+ <div class="grid3">
+  <div class="panel card"><h3>Boutons</h3><div class="row"><button class="btn acc" type="button">Publier le produit</button><button class="btn" type="button">Enregistrer</button><button class="btn sec" type="button">Dupliquer</button><button class="btn ghost" type="button">Annuler</button><button class="btn sec" type="button" disabled>Archiver</button></div><p class="note">Un seul bouton orange par écran : l'action qui engage le produit.</p></div>
+  <div class="panel card"><h3>Champs avec unité</h3><div style="display:grid;gap:12px">
+   <div class="field"><label for="d1">Capital décès</label><div class="inp"><input id="d1" value="250 000"><span>€</span></div></div>
+   <div class="field"><label for="d2">Âge maximal au terme</label><div class="inp bad"><input id="d2" value="102"><span>ans</span></div><span class="hint" style="color:var(--err)">Doit être inférieur ou égal à 90 ans</span></div>
+  </div></div>
+  <div class="panel card"><h3>Statuts du produit</h3><div style="display:grid;gap:10px"><span class="badge dr">Brouillon</span><span class="badge val">En validation actuarielle</span><span class="badge pub">Publié · version 3.2</span></div><p class="note">Le statut suit le cycle : conception, contrôle actuariel, conformité, commercialisation.</p></div>
+  <div class="panel card"><h3>Contrôles de cohérence</h3><div class="alerts"><div class="al ok"><b>Conforme</b><span>Taux technique sous le plafond interne.</span></div><div class="al warn"><b>À vérifier</b><span>Âge au terme supérieur à 80 ans.</span></div><div class="al err"><b>Bloquant</b><span>Capital hors des bornes du produit.</span></div></div></div>
+  <div class="panel card"><h3>Indicateurs</h3><div class="kpis"><div class="kpi"><span>Prime pure</span><b>742 €</b></div><div class="kpi"><span>Chargements</span><b>11,6 %</b></div></div><p class="note">Libellé au-dessus, valeur en 22 px, jamais de tendance sans période.</p></div>
+  <div class="panel card"><h3>Sélecteurs</h3><div class="seg" style="margin-bottom:12px"><button type="button" aria-pressed="false">Mensuel</button><button type="button" aria-pressed="true">Trimestriel</button><button type="button" aria-pressed="false">Annuel</button></div><label class="gar"><input type="checkbox" checked><span>Garantie plancher<small>Capital minimum égal aux versements</small></span><em>0,10 %</em></label></div>
+ </div>
+</div></section>
+
+<section class="band" id="tableaux" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
+ <div class="head"><h2>Tableau de projection</h2><p class="mute" id="tsub">Projection annuelle du contrat configuré ci-dessus. L'année de provision maximale est surlignée.</p></div>
+ <div class="tbox panel" style="border-radius:var(--r2)"><table><thead><tr><th>Année</th><th class="n">Âge</th><th class="n">q<sub>x</sub> ‰</th><th class="n">l<sub>x</sub></th><th class="n">Prime</th><th class="n">Provision</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="note">Effectifs l<sub>x</sub> sur une base de 100 000 vivants à la souscription. Provision calculée sur primes pures, méthode prospective.</p>
+</div></section>
+
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span class="mute small">Design system actuariel · version de travail, décembre 2026</span><a class="small" style="color:var(--ink)" href="#configurateur">Retour au configurateur</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const num=(n,d=0)=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+const parse=s=>parseFloat(String(s).replace(/\s| | /g,'').replace(',','.'));
+const TAB={TH:{A:5e-4,B:3e-5,c:1.1},TF:{A:3e-4,B:1.2e-5,c:1.105}};
+const PRODS=[
+ {id:'TD',n:'Temporaire décès',d:'Capital versé en cas de décès avant le terme',age:40,dur:20,cap:150000,ti:1.25},
+ {id:'MX',n:'Mixte',d:'Capital au décès ou à la survie au terme',age:35,dur:15,cap:80000,ti:1},
+ {id:'CD',n:'Capital différé',d:'Capital versé si l\'assuré vit au terme',age:45,dur:20,cap:100000,ti:1},
+ {id:'EM',n:'Assurance emprunteur',d:'Temporaire décès courte, profil emprunteur',age:32,dur:25,cap:220000,ti:0.75}];
+const DEF={prod:'TD',tab:'TH',age:40,dur:20,cap:150000,ti:1.25,fp:4.5,fg:0.8,freq:'A',g1:true,g2:false};
+let S={...DEF};
+const q=(x,t)=>{const p=TAB[t];return Math.min(1,1-Math.exp(-(p.A+p.B*p.c**x*(p.c-1)/Math.log(p.c))))};
+function vals(x,m,t,i){const v=1/(1+i);let kp=1,A1=0,a=0;for(let k=0;k<m;k++){const qx=q(x+k,t);a+=v**k*kp;A1+=v**(k+1)*kp*qx;kp*=1-qx}return{A1,a,E:v**m*kp,p:kp}}
+function ben(r,prod,g2){const dc=r.A1*(g2?1.08:1);return prod==='CD'?r.E:prod==='MX'?dc+r.E:dc}
+function calc(){
+ const i=S.ti/100,n=S.dur,C=S.cap,prod=S.prod==='EM'?'TD':S.prod;
+ const r0=vals(S.age,n,S.tab,i),PU=ben(r0,prod,S.g2)*C,P=PU/r0.a;
+ const load=(1+(S.g1&&S.freq!=='U'?0.03:0))/(1-S.fp/100);
+ const fgA=S.fg/1000*C;
+ const GU=(PU+fgA*r0.a)/(1-S.fp/100);
+ const GA=(P+fgA)*load;
+ const a12=r0.a-11/24*(1-r0.E);const GM=GA*r0.a/a12/12;
+ const rows=[];let lx=1e5,cum=0;
+ for(let t=0;t<n;t++){const x=S.age+t,qx=q(x,S.tab);
+  const prem=S.freq==='U'?(t?0:GU):GA;cum+=prem;
+  const r=vals(x+1,n-t-1,S.tab,i);const V=t===n-1?(prod==='TD'?0:C):ben(r,prod,S.g2)*C-(S.freq==='U'?0:P*r.a);
+  rows.push({t:t+1,x,qx,lx,prem:S.freq==='M'?GM*12:prem,V:Math.max(0,V),cum});lx*=1-qx}
+ return{PU,P,GA,GU,GM,r0,rows,prod}}
+function al(R){const a=[],end=S.age+S.dur;
+ if(!(S.cap>=1e4&&S.cap<=2e6))a.push(['err','Bloquant','Capital hors des bornes du produit (10 000 € à 2 000 000 €).']);
+ if(end>90)a.push(['err','Bloquant',`Âge au terme de ${end} ans, au-delà de la limite de 90 ans.`]);
+ else if(end>80)a.push(['warn','À vérifier',`Âge au terme de ${end} ans : sélection médicale renforcée.`]);
+ if(S.ti>2)a.push(['warn','À vérifier','Taux technique au-dessus du plafond interne de 2 %.']);
+ if(!(S.fp>=0&&S.fp<30))a.push(['err','Bloquant','Frais sur primes entre 0 et 30 %.']);
+ if(!a.length)a.push(['ok','Conforme','Tous les contrôles actuariels sont satisfaits.']);return a}
+function draw(){const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(!W||!R)return;
+ const m={l:W<520?44:64,r:12,t:12,b:28},rows=R.rows,n=rows.length;
+ const mx=Math.max(...rows.map(r=>Math.max(r.V,r.cum)))*1.08||1;
+ const step=10**Math.floor(Math.log10(mx)),k=[1,2,2.5,5,10].find(k=>mx/(k*step)<=5)*step;
+ const X=t=>m.l+(W-m.l-m.r)*t/n,Y=v=>H-m.b-(H-m.t-m.b)*v/mx;
+ let g='';for(let v=0;v<=mx;v+=k)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v>=1e3?num(v/1e3)+' k':num(v)}</text>`;
+ const ev=n>20?(W<520?10:5):(W<520?5:2);for(let t=0;t<=n;t+=ev)g+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle">${t?'an '+t:'0'}</text>`;
+ const pts=[[0,0],...rows.map(r=>[r.t,r.V])];
+ const pm=pts.map(([t,v],j)=>`${j?'L':'M'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+ const cu=[[0,0],...rows.map(r=>[r.t,r.cum])].map(([t,v],j)=>`${j?'L':'M'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+ const top=rows.reduce((a,b)=>b.V>a.V?b:a,rows[0]);
+ const tx=X(top.t),lab=`max. ${eur(top.V)}`,anc=tx>W*0.7?'end':tx<W*0.25?'start':'middle';
+ s.innerHTML=g+`<path id="pm" d="${pm}L${X(n)},${Y(0)}L${X(0)},${Y(0)}Z" fill="var(--acc)" fill-opacity=".14"/><path d="${pm}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="${cu}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="${S.freq==='U'?'0':'0'}"/>`+
+ (top.V>0?`<circle cx="${tx}" cy="${Y(top.V)}" r="5" fill="var(--panel)" stroke="var(--acc)" stroke-width="2.5"/><text x="${tx}" y="${Y(top.V)-12}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${lab}</text>`:'')}
+let R=null;
+function render(){
+ R=calc();const f=S.freq;
+ $('pl').textContent=f==='U'?'Prime commerciale unique':f==='M'?'Prime commerciale mensuelle':'Prime commerciale annuelle';
+ const pv=f==='U'?R.GU:f==='M'?R.GM:R.GA;
+ $('big').innerHTML=eur(pv)+`<small>${f==='U'?'une fois':f==='M'?'/ mois':'/ an'}</small>`;
+ const chg=f==='U'?R.GU/R.PU-1:R.GA/R.P-1;
+ const top=R.rows.reduce((a,b)=>b.V>a.V?b:a,R.rows[0]);
+ $('kpis').innerHTML=[['Prime pure '+(f==='U'?'unique':'annuelle'),eur(f==='U'?R.PU:R.P)],['Taux de chargement',num(chg*100,1)+' %'],['Provision maximale',top.V>0?eur(top.V):'—'],['Survie jusqu\'au terme',num(R.r0.p*100,1)+' %']].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+ const A=al(R);$('al').innerHTML=A.map(([c,b,t])=>`<div class="al ${c}"><b>${b}</b><span>${t}</span></div>`).join('');
+ const st=$('st');st.className='badge '+(A[0][0]==='err'?'dr':A[0][0]==='ok'?'pub':'val');st.textContent=A[0][0]==='err'?'Brouillon · bloquant':A[0][0]==='ok'?'Prêt à publier':'En validation';
+ $('ageO').textContent=S.age+' ans';$('durO').textContent=S.dur+' ans · terme à '+(S.age+S.dur)+' ans';$('tiO').textContent=num(S.ti,2)+' %';
+ for(const id of['age','dur','ti']){const e=$(id);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
+ $('capB').classList.toggle('bad',!(S.cap>=1e4&&S.cap<=2e6));
+ $('tb').innerHTML=R.rows.map(r=>`<tr class="${r===top&&top.V>0?'hl':''}"><td>${r.t}</td><td class="n">${r.x}</td><td class="n">${num(r.qx*1000,2)}</td><td class="n">${num(r.lx)}</td><td class="n">${r.prem?eur(r.prem):'—'}</td><td class="n">${eur(r.V)}</td></tr>`).join('');
+ for(const b of $('prods').children)b.setAttribute('aria-pressed',b.dataset.v===S.prod);
+ for(const [g,k] of[['tab','tab'],['freq','freq']])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
+ draw();try{localStorage.setItem('ds-act',JSON.stringify(S))}catch(e){}}
+function sync(){$('age').value=S.age;$('dur').value=S.dur;$('ti').value=S.ti;$('cap').value=num(S.cap);$('fp').value=num(S.fp,1);$('fg').value=num(S.fg,1);$('g1').checked=S.g1;$('g2').checked=S.g2}
+$('prods').innerHTML=PRODS.map(p=>`<button type="button" class="prod" data-v="${p.id}"><b>${p.n}</b><span>${p.d}</span></button>`).join('');
+$('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;const p=PRODS.find(p=>p.id===b.dataset.v);Object.assign(S,{prod:p.id,age:p.age,dur:p.dur,cap:p.cap,ti:p.ti});sync();render()});
+for(const g of['tab','freq'])$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b){S[g]=b.dataset.v;render()}});
+for(const id of['age','dur','ti'])$(id).addEventListener('input',e=>{S[id]=+e.target.value;render()});
+for(const id of['cap','fp','fg'])$(id).addEventListener('input',e=>{const v=parse(e.target.value);S[id]=isNaN(v)?NaN:v;render()});
+$('cap').addEventListener('blur',e=>{if(!isNaN(S.cap))e.target.value=num(S.cap)});
+for(const id of['g1','g2'])$(id).addEventListener('change',e=>{S[id]=e.target.checked;render()});
+$('reset').addEventListener('click',()=>{S={...DEF};sync();render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+const copy=(btn,txt,lab)=>{navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copié';setTimeout(()=>btn.textContent=lab,1500)},()=>{btn.textContent='Copie refusée';setTimeout(()=>btn.textContent=lab,1500)})};
+$('copy').addEventListener('click',e=>{const p=PRODS.find(p=>p.id===S.prod);copy(e.target,`${p.n}\nTable ${S.tab} 00-02 · âge ${S.age} ans · durée ${S.dur} ans\nCapital ${eur(S.cap)} · taux technique ${num(S.ti,2)} %\nFrais ${num(S.fp,1)} % primes, ${num(S.fg,1)} ‰ capital\nPrime commerciale ${S.freq==='U'?'unique '+eur(R.GU):S.freq==='M'?'mensuelle '+eur(R.GM):'annuelle '+eur(R.GA)}`,'Copier la fiche')});
+const SW=[['Sol','--bg','Fond de page'],['Panneau','--panel','Cartes, formulaires'],['Encre','--ink','Texte, primes cumulées'],['Atténué','--mute','Libellés, axes'],['Filet','--line','Bordures, grilles'],['Aiguille','--acc','Résultat, action, PM'],['Validé','--ok','Conforme, publié'],['Vigilance','--warn','À vérifier'],['Bloquant','--err','Erreur de saisie']];
+const cs=getComputedStyle(document.documentElement);
+$('sw').innerHTML=SW.map(([n,v,u])=>`<div><i style="background:var(${v})"></i><p><b>${n}</b><code>${v}</code><br>${u}</p></div>`).join('');
+$('sp').innerHTML=[1,2,3,4,5,6,7,8].map(k=>{const px=parseInt(cs.getPropertyValue('--s'+k));return`<div><code>--s${k}</code><span>${px} px</span><i style="width:${px*3}px;max-width:100%"></i></div>`}).join('');
+const TOK=`:root{
+  /* couleurs (clair, sombre) */
+  --bg: light-dark(#e9eaec, #141517);
+  --panel: light-dark(#ffffff, #1d1f22);
+  --ink: light-dark(#111214, #f2f2f3);
+  --mute: light-dark(#5d6168, #a3a7ae);
+  --line: light-dark(#d3d5d9, #2f3237);
+  --acc: #ff4f00;
+  --ok: light-dark(#1f7a4a, #5fd39a);
+  --warn: light-dark(#8a5a00, #f2c25b);
+  --err: light-dark(#b3261e, #ff8a80);
+  /* typographie */
+  --font: Geist, system-ui, sans-serif;
+  --fs-result: 68px; --fs-title: 48px; --fs-h3: 19px; --fs-body: 16px; --fs-label: 14px;
+  /* espacements, rayons */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r1: 4px; --r2: 8px; --r3: 14px;
+  --target: 44px;
+}`;
+$('tok').textContent=TOK;$('cpT').addEventListener('click',e=>copy(e.target,TOK,'Copier les jetons'));
+try{const o=JSON.parse(localStorage.getItem('ds-act')||'null');if(o)S={...DEF,...o}}catch(e){}
+sync();render();
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+}
+</script>
+</body>
+</html>
