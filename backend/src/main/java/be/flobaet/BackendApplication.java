@@ -1,4 +1,4 @@
-package com.flobaet.backend;
+package be.flobaet;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

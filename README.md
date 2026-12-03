@@ -16,3 +16,8 @@ frontend/  SPA React (port 5173, proxy /api -> 8080)
 | `make dev-frontend` | lance le frontend |
 | `make test` | tests backend + build frontend |
 | `make build` | jar backend + bundle frontend |
+
+## Documentation de l'API
+
+Swagger UI (backend démarré via `make dev-backend`) : http://localhost:8080/swagger-ui.html
+Spec OpenAPI : http://localhost:8080/v3/api-docs
