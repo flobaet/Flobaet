@@ -15,6 +15,7 @@ frontend/  SPA React (port 5173, proxy /api -> 8080)
 | `make dev-backend` | lance l'API |
 | `make dev-frontend` | lance le frontend |
 | `make test` | tests backend + build frontend |
+| `make e2e` | tests end-to-end Playwright (démarre backend et frontend) |
 | `make build` | jar backend + bundle frontend |
 
 ## Documentation de l'API

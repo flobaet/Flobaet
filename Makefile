@@ -1,4 +1,4 @@
-.PHONY: install dev-backend dev-frontend build test clean
+.PHONY: e2e install dev-backend dev-frontend build test clean
 
 install:
 	cd frontend && npm install
@@ -20,3 +20,6 @@ test:
 clean:
 	cd backend && ./mvnw -q clean
 	rm -rf frontend/dist
+
+e2e:
+	cd e2e && npm install && npx playwright install chromium && npx playwright test
