@@ -18,6 +18,7 @@ model/          entités JPA
 dto/            DTO de l'API (records XxxRequest / XxxResponse)
 dto/external/   DTO des APIs externes à la nôtre (records)
 utils/          classes utilitaires (statiques, sans état)
+pricing/        moteur de calcul pur, sans dépendance Spring (vérifié par test d'architecture) ; voir backend/src/main/java/be/flobaet/pricing/README.md
 ```
 Pas de package par fonctionnalité : on range par couche. `controller/` n'est pas dans la liste de départ mais est nécessaire aux endpoints REST.
 

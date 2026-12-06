@@ -2,6 +2,8 @@
 
 Monorepo: Spring Boot 4 / Java 25 API (`backend/`, Maven, JPA + H2) and React 19 / TypeScript / Vite SPA (`frontend/`). Conventions per area live in skills: `backend-spring`, `backend-tests`, `frontend-react` (`.claude/skills/`). Read the matching one before touching that area.
 
+The calculation engine lives in `be.flobaet.pricing` and never imports Spring; its README (`backend/src/main/java/be/flobaet/pricing/README.md`) describes the notation. Read it before touching that package.
+
 ## Set up a fresh checkout
 
 - Frontend: `cd frontend && npm ci` (or `make install`). No env files needed.
