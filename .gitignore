@@ -9,3 +9,4 @@ e2e/test-results/
 e2e/playwright-report/
 /.claude/agents/.claude/agents/factory/jobs/
 /.worktrees/
+/.claude/agents/factory/jobs/
