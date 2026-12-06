@@ -26,6 +26,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -592,8 +593,12 @@ def cmd_queue():
     for j in jobs.values():
         if j["stage"] not in TERMINAL and j["pr"] and pr_state(j) == "MERGED":
             save(advance(sync(j), "merged"))
-    issues = gh_json("issue", "list", "--label", LABELS["queue"], "--state", "open",
-                     "--limit", "200", "--json", "number,title")
+    # REST endpoint rather than `gh issue list --label`: the label filter goes
+    # through the search API, which the sandbox proxy rejects with a 401.
+    out = gh("api", "--paginate", "repos/{owner}/{repo}/issues?state=open&per_page=100&labels="
+             + urllib.parse.quote(LABELS["queue"]),
+             "--jq", ".[] | select(.pull_request | not) | {number, title}")
+    issues = [json.loads(line) for line in out.splitlines() if line.strip()]
     open_numbers = {i["number"] for i in issues}
     items = issue_states()
     wave = current_wave(items)
